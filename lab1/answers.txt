@@ -1,0 +1,371 @@
+################################################################################
+## Lab: Text indexing (python)                                                ##
+################################################################################
+
+* Group members:
+Elinor Funk
+Erik Redmo Axelsson
+Martin Eliasson
+
+################################################################################
+## Task 1a: Insertion sort                                                    ##
+################################################################################
+
+* How many comparisons does insertion sort need to sort an array of
+  (a) 1,000 integers, (b) 10,000 integers, (c) 20,000 integers?
+(a) With 1,000 integers and a randomness of 1 it needs approximately 250,000 cmps.
+(b) With 10,000 integers and a randomness of 1 it needs approximately 25,000,000 cmps.
+(c) With 20,000 integers and a randomness of 1 it needs approximately 100,000,000 cmps.
+
+* How many comparisons per second does it make on average?
+Approximately 1,330,000 cmps/sec.
+(1229406 + 1357194 + 1320994 + 1359644 + 1389479 + 1348486 + 1241504 + 1327815 + 1361349)/9 = 1,330,000 cmps/sec.
+
+* Calculate: How many comparisons would it need to sort (a) 100,000 integers, (b) 1,000,000 integers?
+  Explain why, using your knowledge of the asymptotic complexity of the sorting algorithm.
+Insertsort runs on quadratic time O(n^2) since both the outer and inner loop may loop through the entire sequence (=n).
+So T(n) has to be of the form C*n^2 where C is a constant. In our case we can derive it since C*n^2=#operations:
+
+C*1000^2 = 250,000 --> C = 0.25
+
+Meaning our #operations will be 0.25*n^2
+
+(a) 0.25 * (100,000)^2 = 2,500,000,000 cmps.
+
+(b) 0.25 * (1,000,000)^2 = 250,000,000,000 cmps.
+
+* Calculate: Approximately how long time would it take to sort 1,000,000 integers?
+  Explain how you came to that conclusion.
+By using the approximated cmps/sec (1,330,000) we can calculate the time in hours using:
+(250,000,000,000/1,330,000)/(60*60) = 52.21386800334169 (~52 hours and 13 minutes).
+
+################################################################################
+## Task 1b: Quicksort                                                         ##
+################################################################################
+
+* How many comparisons does it take to run quicksort on an array of
+  (a) 1,000 integers, (b) 10,000 integers, (c) 100,000 integers, (d) 1,000,000 integers?
+
+Answers: 
+a) With 1,000 integers it takes appromixately 12,000 cmps.
+   This was calculated by running the algorithm 10 times and calculating the average. 
+b) With 10,000 integers it takes appromixately 166,000 cmps. 
+   This was calculated in the same way as above.
+c) With 100,000 integers it takes approximately 2,127,000 cmps. 
+   This was calculated in the same way as above.
+d) With 1,000,000 integers it takes appromixately 25,691,000 cmps. 
+   This was calculated in the same way as above.
+
+* Is this consistent with your knowledge of the asymptotic complexity of quicksort?
+  Explain why.
+
+ The expected time complexity is O(nlogn) when using random pivot, hence linearithmic. 
+ We can see that the time complexity is linearithmic, however it does not really correspond to O(nlogn). 
+ You need a constant c in front of O(nlogn). By using the relationship C = cmps/(nlogn) for both 100,000
+ and 1,000,000 we get that the constant C = 1.28 would be an appromixated good fit. i.e T(n)=1.28*(nlogn).
+
+* What's the average number of comparisons per second?
+
+The comparions per second increases with the length of the list. 
+With 1,000 integers, the cmps/sec are approximately 250,000 cmps/sec. 
+With 10,000 integers, the cmps/sec are approximately 700,000 cmps/sec.
+With 100,000 integers, the cmps/sec are approximately 800,000 cmps/sec. 
+With 1,000,000 integers, the cmps/sec are approximately 860,000 cmps/sec.
+
+The increase in cmps/sec decreases with the length, so we can assume that the cmps/sec will converge
+for larger lists, around 860,000 cmps/sec, maybe a bit higher.
+
+* Calculate: How many comparisons would it need to sort
+  (a) 10,000,000 integers, (b) 100,000,000 integers?
+  Explain why, using your knowledge of the asymptotic complexity of the sorting algorithm.
+
+By using our derived T(n)=1.28*(nlogn) and approximating our results we get:
+a) With 10,000,000 integers: 
+   1.28*(10,000,000*log2(10,000,000)) = 300,000,000 cmps.
+
+b) With 100,000,000 integers: 
+   1.28*(100,000,000*log2(100,000,000)) = 3,400,000,000 cmps.
+
+
+* Calculate: Approximately how long time would it take to sort 100,000,000 integers?
+
+With the value of 860,000 cmps/sec, and the value of 3,400,000,000 cmps for 100,000,000 integers
+we can calculate this. 
+3,400,000,000 cmps / 860,000 cmps/sec = 3953 sec which is appromixately 1 hours 6 minutes. 
+
+################################################################################
+## Task 1c: Median of three partitioning                                      ##
+################################################################################
+
+* Try the take-first pivot strategy on an array of size 100,000.
+  First without the --randomness option (meaning 100% random),
+  then with --randomness 0.1 (meaning 10% random).
+  How much worse does the take-first pivot strategy become,
+  in terms of the number of comparisons needed?
+
+Without randomness option, the number of comparions needed are approximately 2,100,000. 
+With a randomness of 0.1 (10%), the number of comparisons needed are appromixately are 
+9,000,000. In other words, it becomes more than four times as worse.
+
+* Do the same experiment as above, but with the median-of-three pivot strategy.
+  How many comparisons does it make, and
+  is there any difference if the list is 100% random or just 10% random?
+
+Without randomness option, the number of comparions needed are approximately 2,400,000. 
+With a randomness of 0.1, the number of comparions needed are approximately 2,050,000.
+So, in this case, a few more comparisons with randomness 0.1 
+
+################################################################################
+## Task 1d: Quicksort with cutoff to the built-in Timsort                     ##
+################################################################################
+
+* Which is a good cutoff for your computer, if you want quicksort to run as fast as possible?
+  Explain how you came up with that number.
+ 
+We tried different values for the cutoff, and found out that 100,000 is a suitable cutoff for our
+computer. Values larger than 100,000 will not result in much improvement. 
+
+Cutoff 1,000 gives a sorting time of 11.4 seconds.
+Cutoff 10,000 gives a sorting time of 8.8 seconds. 
+Cutoff 50,000 gives a sorting time of 7.7 seconds.
+Cutoff 100,000 gives a sorting time of 7.5 seconds. 
+Cutoff 200,000 gives a sorting time of 7.3 seconds. 
+Cutoff 300,000 gives a sorting time of 6.3 seconds.
+Cutoff 1,000,000 gives a sorting time of 5.89 seconds.
+
+Cutoff n = 1,000,000 we find our fastest sorting time, 
+meaning the built in Timsort is faster than our quicksort, which is expected. 
+But considering the space needed for Timsort we wish to keep our cutoff as low as possible
+while still having a positive effect on our running time. So we choose 100,000 as our
+optimal cutoff.
+
+* How many comparisons does it make, and how long time does it take,
+  when sorting 1,000,000 integers,
+  (a) without cutoff, (b) with the optimal cutoff?
+  What is the relative improvement when using the cutoff to Timsort?
+
+a) Without cutoff, it makes 25,700,000 cmps. The sorting time is 17.6 seconds. 
+b) With cutoff 100,000 it makes 20,400,000 cmps. The sorting time is 7.5 seconds.
+
+The relative improvement is (25,700,000 - 20,400,000)/25,700,000 = 20 % in comparisons, 
+and 57 % in sorting time. 
+
+
+* Try the three different pivot selection strategies with the optimal cutoff,
+  on random arrays of size 1,000,000 (i.e., without the `--randomness` option).
+  How many comparisons do they make (approximately)?
+  What is the relative improvement when using the median-of-three compared to the other ones?
+
+Take-first: 20,000,000 cmps.
+Random: 19,700,000 cmps.
+Median-of-three: 19,500,000 cmps. 
+
+The improvement is 2.5 % with median-of-three compared to take-first, and 1 % with median-of-three 
+compared to random. 
+
+* Approximately how long time would it take to sort 100,000,000 random integers
+  using median-of-three instead of take-first? (Hint: start from your answers to Task 1b.)
+
+100,000,000 is 100 * 1,000,000. 
+The speed when sorting 1,000,000 integers with both median-of-three and take-first on our computer 
+was approximately 1,000,000 cmps/seconds. The amount of comparisons needed to sort 1,000,000 integers 
+without cutoff with median of three was appromixately 22,000,000, and 25,800,000 cmps for take-first.
+
+From 1b) we got that the algotrithm runs on 1.25*nlogn time. 
+This gives us (1.25*100log100 * 22,000,000) / 1,000,000 = 5,500 seconds, with median-of-three. 
+5,500 seconds is 1 hour and 32 minutes. 
+And (1.25*100log100 * 25,800,000) / 1,000,000 = 6,450 seconds, with take-first. 
+6,450 seconds is 1 hours and 47 minutes. 
+
+In this case, the median of three saves us 15 minutes when sorting 100,000,000 integers.
+
+
+
+################################################################################
+## Task 2a+b: Build and sort the suffix array                                 ##
+################################################################################
+
+* How large are the index files for `bnc-small.txt` and `bnc-medium.txt`
+  (in megabytes with one decimal)?
+
+The size of the index file for the `bnc-small.txt` is appromixately 3.9 MB
+The size of the index file for the `bnc-medium.txt` is appromixately 13.2 MB. 
+
+* How large would they be if you collected all possible positions and not just
+  the word starts? Explain how you came to the conclusion.
+
+If we would collect all possible positions we believe we would collect the same 
+size as the original, meaning the index files for `bnc-small.txt` and 
+`bnc-medium.txt` respectively would be 5.8 MB and 19.7 MB.
+
+
+* How long time does the first (quicksort) pass take, on
+  (a) `bnc-mini.txt`, (b) `bnc-small.txt`, (c) `bnc-medium.txt`?
+  Is this consistent with your knowledge of the asymptotic complexity of quicksort?
+  
+Here, we don't use any cutoff since we wish to examine the time for our implemented
+quicksort. In other words we call our .py files with --cutoff 0
+
+a) 3.1 sec
+b) 9.0 sec 
+c) 33.5 sec
+
+Knowing the time and the sizes of the inputs (in words) in the different texts, as well as the
+complexity (O(nlog(n))) we can check if the constant in the function T(knlog(n)) is the same
+for each input size.
+
+3.1/(400,000*log2(400,000)) = 4.2e-7
+9.0/(1,000,000*log2(1,000,000)) = 4.5e-7
+33.5/(3,500,000*log2(3,500,000)) = 4.4e-7
+
+Which it approximately is. We make an average from the three values to 
+find the constant:(4.2e-7 + 4.5e-7 + 4.4e-7)/3 is approximately 4.4e-7.
+This gives us k=4.4e-7. So the time it takes for the different input sizes is consistent
+with our time complexity.
+
+* How long does the second (insertion sort) pass take on the same files?
+  What's the asymptotic complexity of this second pass?
+
+a) 0.3 sec
+b) 0.9 sec
+c) 3.2 sec
+
+Knowing the O(n^2) time complexity for insertion sort, we can check if the 
+time/operation is constant here as well. Which it unfortunately is not when checking, since
+
+0.3/(400000)^2 = 2e-12
+0.9/(1,000,000)^2 = 0.9e-12
+3.2/(3,500,000)^2 = 0.3e-12
+
+Instead, we make a guess that the complexity is linear, with O(n), which is accurate for the best case 
+using insertion sort. That is, when the list is already sorted. In our case, it is almost sorted with 
+quicksort before. We also use more accurate values.
+
+0.3/400,000 = 7.5e-7
+0.9/1,000,000 = 9e-7
+3.2/3,500,000 = 9.1e-7
+
+Now it is much closer to a constant. This means that the time complexity is linear.
+We rounded the values a bit too much, which is the reason that the quote is not 100 % a constant.
+We use the value k = 9.1e-7, since that will be closest to the value for larger n:s.
+
+
+* Approximately how long will it take to sort the full BNC (the file `bnc-full.txt`)?
+  Explain how you calculate this.
+  Note: you don't have to download the file -- all information you need is at the top of this document!
+
+To order this we need both the time for quicksort and insertion sort. We know the 
+time/operation for both.
+
+Quicksort ~ 4.4e-7 time/operation.
+Insertion Sort ~ 9.2e-7 time/operation.
+
+--> (4.4e-7 + 9.1e-7) * 100,000,000 = 135 sec which is approximately 2 min 15 seconds.
+
+
+################################################################################
+## Task 3a: Binary search in the suffix array                                 ##
+################################################################################
+
+* What is the asymptotic expected worst-case complexity for finding the first occurrence in the corpus?
+
+Binary search, worst time = O(log n).
+
+* Approximately how many comparisons do you need (in the worst case) to find a string in
+  (a) `bnc-large.txt`, (b) `bnc-huge.txt`, and (c) `bnc-full.txt`?
+
+If we only wish to find 1 string and not the first in the sorted array we
+would need log n operations.
+
+a) log(10,000,000) = 23.25 --> (approximately 23 comparisons.)
+b) log(35,000,000) = 25 --> (approximately 25 comparisons.)
+c) log(100,000,000) = 26.6 (--> approximately 27 comparisons.)
+
+* Assume that it takes 1 millisecond to find a string in `bnc-medium.txt`.
+  Approximately how long will it take to search in
+  (a) `bnc-large.txt`, (b) `bnc-huge.txt`, and (c) `bnc-full.txt`?
+
+Here we can derive the approximated time per operation which in this case
+is the comparison. So 
+
+0.001/log2(3,500,000) = 0.00004600043 sec/cmps
+
+Approximated to 0.00005 sec/cmps, and we know the number of comparisons from
+previous question.
+
+a) 0.00005 sec/cmps * 23.25 cmps = 0.00116 sec
+b) 0.00005 sec/cmps * 25 cmps = 0.00125 sec
+c) 0.00005 sec/cmps * 27.6 cmps = 0.00138 sec
+
+(Explain your reasoning above.)
+
+################################################################################
+## Task 3b: Iterating through the results                                     ##
+################################################################################
+
+* The first number that is printed on each line is the position of each search result.
+  As you can see these numbers are not ordered, but they seem to be random.
+  Why do you think the results are not shown in increasing order of position?
+
+Since the binary search is applied to the alphabetically ordered index array
+we get the positions as they are ordered in the index array. This can also
+be motivated by looking at the word that comes after the string and check if
+it follows alphabetic order as the lines are printed.
+
+* Your implementation does not calculate how many search results there are.
+  What would you need to add if you want it to print the number of results efficiently?
+
+An idea is to find both the first and the last occurence of the search key, with binary search, 
+for example by implementing a function binary_search_last. Then we subtract these values which 
+will result in the amount of search results. Binary search takes logarithmic time, 
+which means this implementation would be logarithmic. 
+
+We have done an implementation through comments in search_suffix_array.
+
+
+
+
+################################################################################
+## Appendix: General information                                              ##
+##                                                                            ##
+## A. Approximately how many hours did you spend on the assignment?           ##
+##    Answer per group member.                                                ##
+################################################################################
+
+Martin Eliasson: 36 h
+Elinor Funk: 37 h 
+Erik Redmo Axelsson: 40 h 
+
+################################################################################
+## B. Are there any known bugs / limitations?                                 ##
+################################################################################
+
+Not that we know of!
+
+################################################################################
+## C. Did you collaborate with any other students on this lab?                ##
+##    If so, please write in what way you collaborated and with whom.         ##
+##    Also include any resources (including the web) that you may             ##
+##    may have used in creating your design.                                  ##
+################################################################################
+
+We did not collaborate with students from other groups on this lab. We have used
+some of the implementations from the course book/lectures as inspiration.
+
+################################################################################
+## D. Describe any serious problems you encountered.                          ##
+################################################################################
+
+No serious problems were encountered. 
+
+################################################################################
+## E. List any other comments here.                                           ##
+##    Feel free to provide any feedback on how much you learned               ##
+##    from doing the assignment, and whether you enjoyed it.                  ##
+################################################################################
+
+We learned a lot during this lab. 
+Initially it was hard for some of us to understand the different types as SortableSequence etc, 
+but we managed eventually. Some of us have not worked much with git either, so that was also an inital 
+challenge. However, it was very educational to work with an already written code like this, 
+compared to writing the code from scratch.  

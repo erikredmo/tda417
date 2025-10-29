@@ -1,0 +1,170 @@
+/******************************************************************************
+** Lab 3: Plagiarism detection
+******************************************************************************/
+
+Group members:
+- Elinor Funk
+- Martin Eliasson
+- Erik Redmo Axelsson 
+
+//Att köra programmet tiny tog 6.36 sekunder på min dator. 
+//Att köra programmet small tog 65.46 sekunder på min dator. 
+
+
+/******************************************************************************
+** Task 1: Complexity analysis
+**
+** 1. What is the asymptotic complexity of find_similarity?
+**    Answer in terms of N, the total number of 5-grams in the input files.
+**    Assume that the number of duplicate occurrences of 5-grams is
+**    a small constant - that is, there is not much plagiarised text.
+**    Explain briefly.
+
+      
+
+******************************************************************************/
+
+We argue that the complexity is O(N^2). Since the first for-loop loops D times, as well as the second. 
+The last two for-loops loops K respectiely K times. This would give: 
+D*D*K*K = D*K * D*K = N^2
+
+/******************************************************************************
+** 2. How long did the program take on the 'tiny' and 'small' directories?
+**    Is the ratio between the times what you would expect, given the complexity?
+**    Explain very briefly why.
+******************************************************************************/
+
+The time for the program to take on the "tiny" was 4.54 seconds, and for 47.79 seconds for "small". 
+"small" is three times as big as "tiny", which makes it reasonable for the "small" to take 3^2 = 9 
+as long time. This corresponds well to the time we got. 
+4.54 * 9 = 40.86 which is close to the value we got.  
+
+
+/******************************************************************************
+** 3. How long do you predict the program would take to run on
+**    the 'big' directory? Show your calculations.
+******************************************************************************/
+
+For the big directory, N = 2,000,000 which is about 333 times a big as tiny. 
+This would result in 333^2 = 110,889. 
+110 889 * 4.54 seconds = 503,436 seconds = approx. 8,390 minutes = approx. 139 hours = approx. 5.83 days.
+
+But our reasoning is that time complexity behaves more similar for larger N, in that case we can 
+check the differences in sizes between the small (20,000) and big (2,000,000) files and use the following formula:
+time_big = 100^2 time_small = 477,900s
+
+
+/******************************************************************************
+** Task 2: Make use of an index
+**
+** 4. Now what is the total asymptotic complexities of running and build_index
+**    and find_similarity? Include brief justification. Again, assume a total
+**    of N 5-grams, and a constant number of duplicate occurrences of 5-grams.
+******************************************************************************/
+
+The time for tiny is now: 0.05 seconds. 
+The time for small is now: 0.11 seconds. 
+
+We argue that the new complexity of build_index and find_similarity is O(N). 
+Out build_index goes through all the documents, and then ngrams per doument = D*K = N. 
+Our fild_similarity goes through all out ngrams in all documents (which was assumed to be ~ N), and 
+then it goes through (according to hint) a constant number of documents containing
+this ngram. So O(N) + O(N) = O(N).
+
+This corresponds to the new times that is needed to compute tiny and small.
+
+/******************************************************************************
+** 5 (optional). What if the total similarity score is an arbitrary number S,
+**               rather than a small constant?
+**               Express the asymptotic complexity in terms of both N and S.
+******************************************************************************/
+
+[...]
+
+/******************************************************************************
+** Task 3: Implement hash tables with linear probing
+**
+** 6. Run lab3.py on the big document set and, with the help of the statistics
+**    it prints out, answer this question:
+**
+**    Assume that we call `index.get` on a random key which is present in
+**    the hash table. How many array accesses are needed on average to
+**    find the key? And how many in the worst case? And what is the worst
+**    case number of accesses if we search for a key which is *not* in the
+**    hash table? Explain how you got your answer.
+**
+**    Include the hash table statistics from running `lab3.py documents/big`
+**    in your answer. Answer with a number calculated for that document set.
+******************************************************************************/
+
+Hash table statistics:
+  files: Hash table, size 953, capacity 3072, load factor 0.31, average distance 0.23, max distance 8, max cluster size 9      
+  index: Hash table, size 2061519, capacity 6291456, load factor 0.33, average distance 0.24, max distance 25, max cluster size 26
+  similarity: Hash table, size 28180, capacity 98304, load factor 0.29, average distance 0.20, max distance 11, max cluster size 13
+
+In average case: 0.24 array accesses are needed to find the key. 
+Here it will check an index, and needs to check this plus the average distance of 0.24 to find the key.
+
+In worst case: 25+1=26 array accesses. 
+In worst case it needs to check the max distance from the hash code index plus the hash code index
+itself. 
+
+If we are looking for a key that is not in the list we will at most access max cluster size+1 = 27. 
+This would be if the key is supposed to be in the beginning of the largest cluster, then we have to look 
+trough all elements in the cluster, when we have found an empty slot, we check this as well before we
+determine whether the element is there or not. 
+
+/******************************************************************************
+** Task 4: Improve a hash function
+**
+** 7. How did you improve the hash function?
+**    Briefly explain why your design gives a better distribution of hash
+**    codes than the bad hash function.
+******************************************************************************/
+
+We improved the hash function by multiplying the result with 37 (a prime number), before adding the 
+new character code. This means that we take the order of the characters into account, 
+meaning that the hash codes changes if you swap two words or swap two characters. 
+A prime number as is good since it increases the risk of obtaining a unique value. 
+
+/******************************************************************************
+** Appendix: General information
+**
+** A. Approximately how many hours did you spend on the assignment?
+******************************************************************************/
+
+Elinor Funk:  10 h
+Erik Redmo Axelsson:  10 h
+Martin Eliasson:  10 h
+
+/******************************************************************************
+** B. Are there any known bugs / limitations?
+******************************************************************************/
+
+Not any that we know :-)
+
+/******************************************************************************
+** C. Did you collaborate with any other students on this lab?
+**    If so, please write in what way you collaborated and with whom.
+**    Also include any resources (including the web) that you may
+**    may have used in creating your design.
+******************************************************************************/
+
+We did not collaborate with any other student, but we used some inspiration from lecture notes. 
+
+/******************************************************************************
+** D. Describe any serious problems you encountered.                    
+******************************************************************************/
+
+None :-) 
+
+/******************************************************************************
+** E. List any other comments here.
+**    Feel free to provide any feedback on how much you learned 
+**    from doing the assignment, and whether you enjoyed it.                                             
+******************************************************************************/
+
+This lab was great! We feel more confident in our knowledge about linear probing 
+and hash tables in general. And also more about how necessary a suitable data structure is! 
+
+

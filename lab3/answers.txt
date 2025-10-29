@@ -1,0 +1,265 @@
+################################################################################
+## Lab: Path finder (python)                                                  ##
+################################################################################
+
+* Group members:
+Erik Redmo Axelsson
+Elinor Funk
+Martin Eliasson
+
+################################################################################
+## Task 1: Simple UCS                                                         ##
+################################################################################
+
+List the number of loop iterations, minimal cost, and a shortest path (i.e. a path having minimal cost) 
+when running UCS on the following problems:
+
+a) The shortest path from Lund to Kiruna in the graph `AdjacencyGraph/citygraph-SE.txt`
+
+When running we get the following printout:
+
+Searching: Lund --> Kiruna
+Loop iterations: 5427
+Elapsed time: 0.01 s
+Cost of path: 1826.0
+Number of edges: 31
+Lund --> Löddeköpinge --> Hjärnarp --> Åled --> Oskarström --> ... --> Storuman --> Sorsele --> Jokkmokk --> Gällivare --> Kiruna
+
+Which means loop iterations=loop iterations, minimal cost=cost of path, shortest path=the path you can see at the bottom.
+This path has 31 number of edges in total.
+
+b) The n-puzzle solution from `/HFG/BED/C_A/` to `/ABC/DEF/GH_/`
+
+Searching: /HFG/BED/C_A/ --> /ABC/DEF/GH_/
+Loop iterations: 483753
+Elapsed time: 6.61 s
+Cost of path: 31
+Number of edges: 31
+/HFG/BED/C_A/ --> /HFG/BED/CA_/ --> /HFG/BE_/CAD/ --> /HF_/BEG/CAD/ --> /H_F/BEG/CAD/ --> ... --> /ABC/DHE/_GF/ --> 
+/ABC/DHE/G_F/ --> /ABC/D_E/GHF/ --> /ABC/DE_/GHF/ --> /ABC/DEF/GH_/
+
+Here, we get the same interpretation of our searched values as in a).
+
+c) The shortest path from 23:161 to 130:211 in the graph `GridGraph/AR0011SR.map`
+
+Searching: 23:161 --> 130:211
+Loop iterations: 159335
+Elapsed time: 0.73 s
+Cost of path: 366.40411229460744
+Number of edges: 308
+23:161 --> 23:160 --> 23:159 --> 23:158 --> 23:157 --> ... --> 132:207 --> 131:208 --> 131:209 --> 131:210 --> 130:211
+
+Same interpretation again.
+
+################################################################################
+## Task 2: Word ladder                                                        ##
+################################################################################
+
+List the number of loop iterations, minimal cost, and a shortest path (i.e. a path having minimal cost) 
+when running UCS on the following problems:
+
+d) The shortest word ladder from "syster" to "broder" using the dictionary `WordLadder/swedish-saldo.txt`
+
+Searching: syster --> broder
+Loop iterations: 69410
+Elapsed time: 2.32 s
+Cost of path: 11
+Number of edges: 11
+syster --> sylter --> sylten --> synten --> synden --> ... --> bauden --> bruden --> bräden --> bräder --> broder
+
+################################################################################
+## Task 3: A*                                                                 ##
+################################################################################
+
+List the number of loop iterations and the minimal cost when running A* on the following problems:
+
+a) The n-puzzle solution from `/HFG/BED/C_A/` to `/ABC/DEF/GH_/`
+
+Searching: /HFG/BED/C_A/ --> /ABC/DEF/GH_/
+Loop iterations: 10650
+Elapsed time: 0.23 s
+Cost of path: 31
+Number of edges: 31
+/HFG/BED/C_A/ --> /HFG/BED/CA_/ --> /HFG/BE_/CAD/ --> /HF_/BEG/CAD/ --> /H_F/BEG/CAD/ --> ... --> 
+/ABC/DHE/_GF/ --> /ABC/DHE/G_F/ --> /ABC/D_E/GHF/ --> /ABC/DE_/GHF/ --> /ABC/DEF/GH_/
+
+b) The n-puzzle solution from `/HGF/BED/C_A/` to `/ABC/DEF/GH_/`
+
+Searching: /HGF/BED/C_A/ --> /ABC/DEF/GH_/
+Loop iterations: 483841
+Elapsed time: 8.52 s
+No path found from /HGF/BED/C_A/ to /ABC/DEF/GH_/
+
+Meaning there are no possible ways to go from `/HGF/BED/C_A/` to `/ABC/DEF/GH_/`.
+
+
+################################################################################
+## Task 4: Guessing the cost                                                  ##
+################################################################################
+
+List the number of loop iterations and the minimal cost when running A* on the following problems:
+
+c) The shortest path from 23:161 to 130:211 in the graph `GridGraph/AR0011SR.map`
+
+Searching: 23:161 --> 130:211
+Loop iterations: 95162
+Elapsed time: 0.56 s
+Cost of path: 366.4041122946075
+Number of edges: 308
+23:161 --> 23:160 --> 23:159 --> 23:158 --> 23:157 --> ... --> 133:207 --> 132:208 --> 132:209 --> 131:210 --> 130:211
+
+d) The shortest word ladder from "syster" to "broder" using the dictionary `WordLadder/swedish-saldo.txt`
+
+Searching: syster --> broder
+Loop iterations: 8354
+Elapsed time: 0.50 s
+Cost of path: 11
+Number of edges: 11
+syster --> byster --> bysten --> basten --> basken --> ... --> bauden --> bruden --> bräden --> bräder --> broder
+
+################################################################################
+## Task 5: Reflections                                                        ##
+################################################################################
+
+1.  For each of the three classes GridGraph, WordLadder, and NPuzzle,
+    what is the approximate improvement factor in the number
+    of loop iterations by running A* instead of UCS?
+    Try a number of different examples per class.
+
+For GripdGraph we can use the number of iterations for our two GridGraph searches. We notice that the loop iterations change 
+by an approximate factor of 95162/159335 = 0.597 meaning that A* only needs 59.7% of the iterations that UCS needs. 
+****HAR JAG FÖRSTÅTT RÄTT ENS?****
+
+For WordLadder (using our two "syster -> broder" searches):
+8354/69410 = 0.12 meaning A* only needs 12% of the iterations that UCS needs.
+
+For NPuzzle (using the search that worked, i.e "/HFG/BED/C_A/ --> /ABC/DEF/GH_/"):
+10650/483753 = 0.022 meaning A* only needs 2.2% of the iterations that UCS needs.
+
+2.  For which of the three classes GridGraph, WordLadder, and NPuzzle,
+    did the heuristic guessCost have the most impact?
+    What do you think is the reason for this?
+
+GridGraph:
+Without heuristic:
+    Searching: 11:73 --> 85:127
+    Loop iterations: 40276
+    Elapsed time: 0.19 s
+    Cost of path: 147.68124086713186
+    Number of edges: 122
+    11:73 --> 12:74 --> 13:74 --> 14:75 --> 15:76 --> ... --> 88:123 --> 87:124 --> 87:125 --> 86:126 --> 85:127
+
+With heuristic:
+    Searching: 11:73 --> 85:127
+    Loop iterations: 16693
+    Elapsed time: 0.10 s
+    Cost of path: 147.68124086713186
+    Number of edges: 122
+    11:73 --> 12:73 --> 13:73 --> 14:73 --> 15:74 --> ... --> 88:123 --> 87:124 --> 86:125 --> 85:126 --> 85:127
+
+
+WordLadder:
+Without heuristic:
+    Searching: eller --> glada
+    Loop iterations: 171
+    Elapsed time: 0.04 s
+    Cost of path: 7
+    Number of edges: 7
+    eller --> elles --> ellas --> elias --> glias --> glids --> glads --> glada
+
+With heuristic:
+    Searching: eller --> glada
+    Loop iterations: 215
+    Elapsed time: 0.04 s
+    Cost of path: 7
+    Number of edges: 7
+    eller --> elles --> ellas --> elias --> glias --> glids --> glads --> glada
+
+
+NPuzzle:
+Without heuristic:
+    Searching: /CBA/DEF/_HG/ --> /ABC/DEF/GH_/
+    Loop iterations: 3293
+    Elapsed time: 0.06 s
+    Cost of path: 24
+    Number of edges: 24
+    /CBA/DEF/_HG/ --> /CBA/DEF/H_G/ --> /CBA/D_F/HEG/ --> /C_A/DBF/HEG/ --> /_CA/DBF/HEG/ --> ... --> 
+    /_AB/DEC/GHF/ --> /A_B/DEC/GHF/ --> /AB_/DEC/GHF/ --> /ABC/DE_/GHF/ --> /ABC/DEF/GH_/
+
+With heuristic:
+    Searching: /CBA/DEF/_HG/ --> /ABC/DEF/GH_/
+    Loop iterations: 3293
+    Elapsed time: 0.06 s
+    Cost of path: 24
+    Number of edges: 24
+    /CBA/DEF/_HG/ --> /CBA/DEF/H_G/ --> /CBA/D_F/HEG/ --> /C_A/DBF/HEG/ --> /_CA/DBF/HEG/ --> ... --> 
+    /_AB/DEC/GHF/ --> /A_B/DEC/GHF/ --> /AB_/DEC/GHF/ --> /ABC/DE_/GHF/ --> /ABC/DEF/GH_/
+
+
+*   Here we can see that the only major impact was on the GridGraph. This is because the heuristic distance 
+    calculator is more or less only relevant here. The algorithm searches for the shortest path with the
+    grid as coordinates, so heuristic distance is "real" here. For the other two problems, the algorithm
+    needs different methods for determining if the elements in our priority queue is close to the goal or not,
+    which we did for our WordLadder with the distance in having different letters in the words.
+
+
+3.  What are the main differences between your implementations of `searchAstar` and `searchUCS`?
+
+The only difference is that Astar takes the estimated total cost from start node via the node in
+the current iteration to the goal into account when deciding which edge from our priority queue
+to choose.
+
+4.  What's the asymptotic worst-case complexity of `WordLadder.outgoingEdges`
+    in the alphabet size K and the length N of the given word?
+    Justify briefly.
+    (You can assume that searching in Python sets and dictionaries are constant time, O(1))
+
+We're looping through each character in the given word (N), and for each iteration we loop through the 
+alphabet (K). For each letter in the alphabet we also loop through the word again(N), which could
+probably be optimized further, but thinking that the word is of rather small size we don't care too
+much for it. But our worst case complexity here would be
+
+O(N)*O(K)*O(N) = O(N^2*K)
+
+################################################################################
+## Appendix: General information                                              ##
+##                                                                            ##
+## A. Approximately how many hours did you spend on the assignment?           ##
+##    Answer per group member.                                                ##
+################################################################################
+
+Erik: 15h
+Elinor: 12h
+Martin: 13h
+
+################################################################################
+## B. Are there any known bugs / limitations?                                 ##
+################################################################################
+
+We don't know any other besides the optimization issue mentioned in task 4.
+
+################################################################################
+## C. Did you collaborate with any other students on this lab?                ##
+##    If so, please write in what way you collaborated and with whom.         ##
+##    Also include any resources (including the web) that you may             ##
+##    may have used in creating your design.                                  ##
+################################################################################
+
+No.
+
+################################################################################
+## D. Describe any serious problems you encountered.                          ##
+################################################################################
+
+We don't know of any serious problems.
+
+################################################################################
+## E. List any other comments here.                                           ##
+##    Feel free to provide any feedback on how much you learned               ##
+##    from doing the assignment, and whether you enjoyed it.                  ##
+################################################################################
+
+We like how we were able to combine both priority queues and linked list in the same
+application (for the search algorithms), it really enhanced our understanding of these
+terms.
+
